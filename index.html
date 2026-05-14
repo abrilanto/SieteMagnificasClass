@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Las Siete Magníficas de la IA – Antonio Álvarez Abril</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #FDF6EC;
+      --terracotta: #C8553D;
+      --amber:   #E8A838;
+      --ochre:   #D4840A;
+      --sienna:  #A0522D;
+      --rust:    #B94F2C;
+      --sand:    #E8D5B7;
+      --deep:    #3B1F0E;
+      --gold:    #F0C060;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(ellipse at 10% 20%, rgba(200,85,61,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 90% 80%, rgba(232,168,56,0.10) 0%, transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='none'/%3E%3Ccircle cx='30' cy='30' r='1' fill='%23C8553D' fill-opacity='0.06'/%3E%3C/svg%3E");
+      font-family: 'Lato', sans-serif;
+      color: var(--deep);
+      padding: 0 0 60px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      text-align: center;
+      padding: 52px 24px 36px;
+      position: relative;
+    }
+    header::after {
+      content: '';
+      display: block;
+      width: 120px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--terracotta), var(--amber));
+      border-radius: 2px;
+      margin: 24px auto 0;
+    }
+
+    .diploma-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--terracotta), var(--ochre));
+      color: #fff;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(200,85,61,0.25);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--deep);
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--terracotta) 30%, var(--amber));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--sienna);
+      letter-spacing: 0.04em;
+    }
+    .author {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    /* ── MOSAIC GRID ── */
+    .mosaic {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 10px 24px 0;
+    }
+
+    /* ── TILE ── */
+    .tile {
+      position: relative;
+      border-radius: 18px;
+      padding: 32px 24px 26px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.28s cubic-bezier(.22,.68,0,1.2), box-shadow 0.28s ease;
+      box-shadow: 0 4px 18px rgba(59,31,14,0.10);
+      border: 1.5px solid rgba(255,255,255,0.7);
+    }
+    .tile::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.3s;
+      background: rgba(255,255,255,0.18);
+    }
+    .tile:hover { transform: translateY(-6px) scale(1.025); }
+    .tile:hover::before { opacity: 1; }
+    .tile:hover { box-shadow: 0 16px 40px rgba(59,31,14,0.18); }
+
+    /* Warm palette variants */
+    .tile-chatgpt  { background: linear-gradient(145deg, #fbecd8, #f5d4a0); }
+    .tile-claude   { background: linear-gradient(145deg, #fde8d8, #f2b97a); }
+    .tile-gemini   { background: linear-gradient(145deg, #fde8c0, #edc96c); }
+    .tile-perplexity { background: linear-gradient(145deg, #fde0cc, #e8a060); }
+    .tile-grok     { background: linear-gradient(145deg, #fbd8cc, #d47050); }
+    .tile-deepseek { background: linear-gradient(145deg, #f8d4c0, #c86044); }
+    .tile-metaai   { background: linear-gradient(145deg, #fbdcc8, #d4724c); }
+    .tile-notebooklm { background: linear-gradient(145deg, #f8e4c8, #d8924a); }
+
+    /* ── LOGO AREA ── */
+    .logo-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 12px rgba(59,31,14,0.12);
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: box-shadow 0.28s;
+    }
+    .tile:hover .logo-wrap { box-shadow: 0 6px 24px rgba(59,31,14,0.18); }
+    .logo-wrap img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+    }
+
+    /* SVG-based logos for reliability */
+    .logo-svg {
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tile-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--deep);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .tile-desc {
+      font-size: 0.80rem;
+      font-weight: 400;
+      line-height: 1.55;
+      color: rgba(59,31,14,0.78);
+      text-align: center;
+    }
+    .tile-desc ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+    }
+    .tile-desc ul li {
+      padding-left: 1.1em;
+      position: relative;
+      margin-bottom: 3px;
+    }
+    .tile-desc ul li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--ochre);
+      font-size: 0.55rem;
+      top: 3px;
+    }
+
+    .tile-arrow {
+      position: absolute;
+      bottom: 14px;
+      right: 18px;
+      font-size: 1rem;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.25s, transform 0.25s;
+      color: var(--sienna);
+    }
+    .tile:hover .tile-arrow { opacity: 1; transform: translateX(0); }
+
+    /* BONUS badge */
+    .badge-bonus {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--gold);
+      color: var(--deep);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 10px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      margin-top: 52px;
+      font-size: 0.76rem;
+      color: rgba(59,31,14,0.45);
+      letter-spacing: 0.06em;
+    }
+    footer a { color: var(--terracotta); text-decoration: none; }
+
+    /* ── ENTRANCE ANIMATION ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .tile {
+      opacity: 0;
+      animation: fadeUp 0.55s ease forwards;
+    }
+    .tile:nth-child(1) { animation-delay: 0.05s; }
+    .tile:nth-child(2) { animation-delay: 0.12s; }
+    .tile:nth-child(3) { animation-delay: 0.19s; }
+    .tile:nth-child(4) { animation-delay: 0.26s; }
+    .tile:nth-child(5) { animation-delay: 0.33s; }
+    .tile:nth-child(6) { animation-delay: 0.40s; }
+    .tile:nth-child(7) { animation-delay: 0.47s; }
+    .tile:nth-child(8) { animation-delay: 0.54s; }
+
+    @keyframes headerIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    header { animation: headerIn 0.6s ease forwards; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .mosaic { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .tile { padding: 22px 14px 20px; }
+      .logo-wrap { width: 60px; height: 60px; }
+      .logo-svg { width: 42px; height: 42px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="diploma-badge">Diplomatura Universitaria de IA Aplicada a la Educación</div>
+  <h1>Las <span>Siete Magníficas</span><br>de la Inteligencia Artificial</h1>
+  <p class="subtitle">Herramientas de IA para Transformar la Educación</p>
+  <p class="author">Por Antonio Álvarez Abril</p>
+</header>
+
+<main class="mosaic">
+
+  <!-- 1. ChatGPT -->
+  <a class="tile tile-chatgpt" href="https://chat.openai.com" target="_blank" rel="noopener">
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M37.532 16.87c.976-3.168.658-6.534-.968-9.442C34.3 2.671 29.335.661 24.44 1.67A11.96 11.96 0 0 0 15.517.184 12.02 12.02 0 0 0 4.29 8.087C1.15 8.93-.8 11.82.3 14.946a11.96 11.96 0 0 0-1.306 5.068 11.97 11.97 0 0 0 3.182 8.31c-.976 3.168-.657 6.534.97 9.44 2.262 4.757 7.228 6.767 12.12 5.758a11.98 11.98 0 0 0 8.924 3.486 12.02 12.02 0 0 0 11.226-7.903 11.99 11.99 0 0 0 7.986-5.836 11.95 11.95 0 0 0 1.315-9.18 11.97 11.97 0 0 0-4.185-7.219zm-17.26 24.08a8.89 8.89 0 0 1-5.706-2.064l.282-.16 9.468-5.467a1.56 1.56 0 0 0 .787-1.364V19.64l4.003 2.311a.145.145 0 0 1 .078.108v11.064c-.004 4.918-3.993 8.907-8.912 8.828zm-19.14-8.195a8.87 8.87 0 0 1-1.065-5.968l.283.17 9.468 5.466a1.56 1.56 0 0 0 1.574 0l11.567-6.678v4.622a.146.146 0 0 1-.056.122l-9.574 5.527c-4.263 2.46-9.71 1.003-12.197-3.261zM1.97 13.577a8.9 8.9 0 0 1 4.64-3.913l-.001.323v10.932a1.56 1.56 0 0 0 .787 1.363l11.567 6.678-4.003 2.312a.146.146 0 0 1-.14.013L5.44 25.82c-4.256-2.469-5.712-7.915-3.47-12.244zm32.89 7.649L23.295 14.55l4.003-2.311a.147.147 0 0 1 .14-.014l9.38 5.414a8.93 8.93 0 0 1 3.43 12.187 8.9 8.9 0 0 1-4.698 3.793v-11.255a1.562 1.562 0 0 0-.69-1.138zm3.984-5.985l-.283-.17-9.467-5.466a1.563 1.563 0 0 0-1.575 0L16.052 16.283v-4.622a.146.146 0 0 1 .055-.122L25.68 6.013c4.263-2.461 9.71-1.004 12.197 3.258a8.9 8.9 0 0 1 .965 5.97zM14.022 22.36l-4.003-2.312a.145.145 0 0 1-.078-.108V8.876c.003-4.918 3.994-8.907 8.913-8.828a8.9 8.9 0 0 1 5.706 2.064l-.282.16-9.468 5.467a1.56 1.56 0 0 0-.788 1.364V22.36zm2.176-4.693l5.15-2.974 5.15 2.97v5.944l-5.148 2.973-5.15-2.97V17.667z" fill="#10A37F"/>
+      </svg>
+    </div>
+    <div class="tile-name">ChatGPT</div>
+    <div class="tile-desc">
+      <ul>
+        <li>Planificación de clases y currículum</li>
+        <li>Creación de materiales didácticos</li>
+        <li>Retroalimentación personalizada al alumno</li>
+        <li>Generación de evaluaciones y rúbricas</li>
+        <li>Explicaciones adaptadas a distintos niveles</li>
+      </ul>
+    </div>
+    <span class="tile-arrow">→</span>
+  </a>
+
+  <!-- 2. Claude -->
+  <a class="tile tile-claude" href="https://claude.ai" target="_blank" rel="noopener">
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="10" fill="#CC785C"/>
+        <text x="20" y="27" font-size="22" text-anchor="middle" font-family="Georgia,serif" fill="white" font-weight="bold">C</text>
+      </svg>
+    </div>
+    <div class="tile-name">Claude</div>
+    <div class="tile-desc">
+      <ul>
+        <li>Análisis profundo de textos académicos</li>
+        <li>Redacción de informes y ensayos educativos</li>
+        <li>Tutor de escritura y pensamiento crítico</li>
+        <li>Diseño de proyectos interdisciplinarios</li>
+        <li>Diálogo socrático con estudiantes</li>
+      </ul>
+    </div>
+    <span class="tile-arrow">→</span>
+  </a>
+
+  <!-- 3. Gemini -->
+  <a class="tile tile-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gem" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#4285F4"/>
+            <stop offset="33%" style="stop-color:#EA4335"/>
+            <stop offset="66%" style="stop-color:#FBBC05"/>
+            <stop offset="100%" style="stop-color:#34A853"/>
+          </linearGradient>
+        </defs>
+        <path d="M14 2C14 2 14 14 2 14C14 14 14 26 14 26C14 26 14 14 26 14C14 14 14 2 14 2Z" fill="url(#gem)"/>
+      </svg>
+    </div>
+    <div class="tile-name">Gemini</div>
+    <div class="tile-desc">
+      <ul>
+        <li>Análisis multimodal (texto, imagen, audio)</li>
+        <li>Investigación y síntesis de contenidos</li>
+        <li>Integración con Google Workspace educativo</li>
+        <li>Resolución de problemas STEM con imágenes</li>
+        <li>Creación de presentaciones y guías</li>
+      </ul>
+    </div>
+    <span class="tile-arrow">→</span>
+  </a>
+
+  <!-- 4. Perplexity -->
+  <a class="tile tile-perplexity" href="https://www.perplexity.ai" target="_blank" rel="noopener">
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="10" fill="#1C2333"/>
+        <path d="M12 10 L20 10 L20 18 L28 10 L28 30 L20 22 L20 30 L12 30 Z" fill="none" stroke="#20B2AA" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="20" cy="20" r="3" fill="#20B2AA"/>
+      </svg>
+    </div>
+    <div class="tile-name">Perplexity</div>
+    <div class="tile-desc">
+      <ul>
+        <li>Búsqueda académica con fuentes citadas</li>
+        <li>Investigación en tiempo real verificada</li>
+        <li>Aprendizaje basado en preguntas profundas</li>
+        <li>Exploración de temas con referencias</li>
+        <li>Resúmenes de artículos científicos</li>
+      </ul>
+    </div>
+    <span class="tile-arrow">→</span>
+  </a>
+
+  <!-- 5. Grok -->
+  <a class="tile tile-grok" href="https://grok.x.ai" target="_blank" rel="noopener">
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="10" fill="#000"/>
+        <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" font-size="22" font-family="Arial Black,Arial,sans-serif" fill="white" font-weight="900">𝕏</text>
+      </svg>
+    </div>
+    <div class="tile-name">Grok</div>
+    <div class="tile-desc">
+      <ul>
+        <li>Análisis de tendencias y noticias actuales</li>
+        <li>Debate crítico y contraste de opiniones</li>
+        <li>Educación mediática y alfabetización digital</li>
+        <li>Respuestas con tono dinámico y directo</li>
+        <li>Conexión con eventos del mundo real</li>
+      </ul>
+    </div>
+    <span class="tile-arrow">→</span>
+  </a>
+
+  <!-- 6. DeepSeek -->
+  <a class="tile tile-deepseek" href="https://chat.deepseek.com" target="_blank" rel="noopener">
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="10" fill="#1A73E8"/>
+        <path d="M10 20 Q20 8 30 20 Q20 32 10 20Z" fill="white" opacity="0.9"/>
+        <circle cx="20" cy="20" r="4" fill="#1A73E8"/>
+      </svg>
+    </div>
+    <div class="tile-name">DeepSeek</div>
+    <div class="tile-desc">
+      <ul>
+        <li>Razonamiento matemático y lógico avanzado</li>
+        <li>Programación y pensamiento computacional</li>
+        <li>Resolución de problemas complejos paso a paso</li>
+        <li>Análisis de datos educativos</li>
+        <li>Apoyo a docentes en STEM y ciencias exactas</li>
+      </ul>
+    </div>
+    <span class="tile-arrow">→</span>
+  </a>
+
+  <!-- 7. Meta AI -->
+  <a class="tile tile-metaai" href="https://www.meta.ai" target="_blank" rel="noopener">
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="meta" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#0082FB"/>
+            <stop offset="100%" style="stop-color:#00B4FF"/>
+          </linearGradient>
+        </defs>
+        <rect width="40" height="40" rx="10" fill="url(#meta)"/>
+        <ellipse cx="13" cy="22" rx="4" ry="7" fill="white" transform="rotate(-15 13 22)"/>
+        <ellipse cx="27" cy="22" rx="4" ry="7" fill="white" transform="rotate(15 27 22)"/>
+        <ellipse cx="20" cy="20" rx="4" ry="8" fill="white"/>
+      </svg>
+    </div>
+    <div class="tile-name">Meta AI</div>
+    <div class="tile-desc">
+      <ul>
+        <li>Generación de imágenes educativas</li>
+        <li>Asistente integrado en redes sociales educativas</li>
+        <li>Creación de contenido visual para clases</li>
+        <li>Accesible desde WhatsApp e Instagram</li>
+        <li>Apoyo a comunidades de aprendizaje colaborativo</li>
+      </ul>
+    </div>
+    <span class="tile-arrow">→</span>
+  </a>
+
+  <!-- 8. NotebookLM (BONUS) -->
+  <a class="tile tile-notebooklm" href="https://notebooklm.google.com" target="_blank" rel="noopener">
+    <div class="badge-bonus">✦ Bonus</div>
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="10" fill="#1B6EF3"/>
+        <rect x="11" y="9" width="18" height="22" rx="3" fill="white"/>
+        <line x1="15" y1="15" x2="25" y2="15" stroke="#1B6EF3" stroke-width="2" stroke-linecap="round"/>
+        <line x1="15" y1="19" x2="25" y2="19" stroke="#1B6EF3" stroke-width="2" stroke-linecap="round"/>
+        <line x1="15" y1="23" x2="21" y2="23" stroke="#1B6EF3" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="27" cy="29" r="5" fill="#FBBC05" stroke="white" stroke-width="1.5"/>
+        <text x="27" y="32" font-size="6" text-anchor="middle" fill="#333" font-weight="bold">AI</text>
+      </svg>
+    </div>
+    <div class="tile-name">NotebookLM</div>
+    <div class="tile-desc">
+      <ul>
+        <li>Análisis e interrogación de documentos propios</li>
+        <li>Generación de podcasts educativos automáticos</li>
+        <li>Estudio inteligente de apuntes y PDFs</li>
+        <li>Resúmenes y guías de estudio personalizadas</li>
+        <li>Base de conocimiento para proyectos de aula</li>
+      </ul>
+    </div>
+    <span class="tile-arrow">→</span>
+  </a>
+
+</main>
+
+<footer>
+  <p>© 2024 · <strong>Antonio Álvarez Abril</strong> · Diplomatura Universitaria de IA Aplicada a la Educación</p>
+  <p style="margin-top:6px;">Haz clic en cada mosaico para acceder a la herramienta</p>
+</footer>
+
+</body>
+</html>
